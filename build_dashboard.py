@@ -30,6 +30,15 @@ def build():
                               ("gross_gbp", v["gross_base_charge_gbp"])):
             if abs(sum(r[name+"_"+column] for r in covered)-value) > .2:
                 raise ValueError(f"Scenario mismatch {name}/{column}")
+    for name, bands in summary["charge_bands"].items():
+        for band in bands:
+            for suffix, metric in (("count", "expected_dwellings"),
+                                   ("gross_gbp", "gross_base_charge_gbp")):
+                key = f"{name}_hvcts_{band['band']}_{suffix}"
+                if abs(sum(r[key] for r in covered) - band[metric]) > .2:
+                    raise ValueError(f"Charge band mismatch: {key}")
+                if any(r[key] is not None for r in rows if r["status"] == "missing_hpi"):
+                    raise ValueError(f"Missing HPI populated: {key}")
     template = (ROOT/"dashboard/template.html").read_text()
     if template.count("@@DATA@@") != 1:
         raise ValueError("Missing or duplicate template token")

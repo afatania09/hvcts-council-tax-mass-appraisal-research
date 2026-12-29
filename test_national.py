@@ -28,6 +28,27 @@ class TestNational(unittest.TestCase):
         self.assertEqual(self.summary["excluded_codes"], ["E06000053"])
         self.assertEqual(sum(r["status"] == "missing_hpi" for r in self.rows), 1)
 
+    def test_charge_band_reconciliation(self):
+        for name, bands in self.summary["charge_bands"].items():
+            self.assertEqual([b["annual_charge_gbp"] for b in bands], [2500, 3500, 5000, 7500])
+            self.assertEqual(bands[-1]["upper_gbp"], None)
+            self.assertAlmostEqual(sum(b["expected_dwellings"] for b in bands),
+                                   self.summary["scenarios"][name]["candidates"], places=6)
+            self.assertAlmostEqual(sum(b["gross_base_charge_gbp"] for b in bands),
+                                   self.summary["scenarios"][name]["gross_base_charge_gbp"], places=4)
+            for row in self.rows:
+                if row["status"] == "missing_hpi":
+                    self.assertNotIn(f"{name}_hvcts_5m_plus_count", row)
+                    continue
+                self.assertAlmostEqual(sum(row[f"{name}_hvcts_{b['band']}_count"] for b in bands),
+                                       row[f"{name}_candidates"], delta=.003)
+                self.assertAlmostEqual(sum(row[f"{name}_hvcts_{b['band']}_gross_gbp"] for b in bands),
+                                       row[f"{name}_gross_gbp"], delta=.003)
+                for band in bands:
+                    count = row[f"{name}_hvcts_{band['band']}_count"]
+                    charge = row[f"{name}_hvcts_{band['band']}_gross_gbp"]
+                    self.assertGreaterEqual(count, 0)
+                    self.assertAlmostEqual(count*band["annual_charge_gbp"], charge, delta=4)
     def test_result_snapshot(self):
         expected = json.loads((ROOT/"results/national-summary.json").read_text())
         for name in expected["scenarios"]:

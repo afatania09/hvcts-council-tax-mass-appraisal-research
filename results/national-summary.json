@@ -52,6 +52,110 @@
       "gross_base_charge_gbp": 1001575182.4656973
     }
   },
+  "charge_bands": {
+    "lower": [
+      {
+        "band": "2_2_5m",
+        "lower_gbp": 2000000,
+        "upper_gbp": 2500000,
+        "annual_charge_gbp": 2500,
+        "expected_dwellings": 45810.875251187084,
+        "gross_base_charge_gbp": 114527188.1279677
+      },
+      {
+        "band": "2_5_3_5m",
+        "lower_gbp": 2500000,
+        "upper_gbp": 3500000,
+        "annual_charge_gbp": 3500,
+        "expected_dwellings": 26780.315821081647,
+        "gross_base_charge_gbp": 93731105.37378587
+      },
+      {
+        "band": "3_5_5m",
+        "lower_gbp": 3500000,
+        "upper_gbp": 5000000,
+        "annual_charge_gbp": 5000,
+        "expected_dwellings": 9748.856153561655,
+        "gross_base_charge_gbp": 48744280.76780827
+      },
+      {
+        "band": "5m_plus",
+        "lower_gbp": 5000000,
+        "upper_gbp": null,
+        "annual_charge_gbp": 7500,
+        "expected_dwellings": 5082.933782673124,
+        "gross_base_charge_gbp": 38122003.37004844
+      }
+    ],
+    "central": [
+      {
+        "band": "2_2_5m",
+        "lower_gbp": 2000000,
+        "upper_gbp": 2500000,
+        "annual_charge_gbp": 2500,
+        "expected_dwellings": 106423.7292210829,
+        "gross_base_charge_gbp": 266059323.05270725
+      },
+      {
+        "band": "2_5_3_5m",
+        "lower_gbp": 2500000,
+        "upper_gbp": 3500000,
+        "annual_charge_gbp": 3500,
+        "expected_dwellings": 65705.17094264143,
+        "gross_base_charge_gbp": 229968098.29924485
+      },
+      {
+        "band": "3_5_5m",
+        "lower_gbp": 3500000,
+        "upper_gbp": 5000000,
+        "annual_charge_gbp": 5000,
+        "expected_dwellings": 26688.900087732884,
+        "gross_base_charge_gbp": 133444500.43866442
+      },
+      {
+        "band": "5m_plus",
+        "lower_gbp": 5000000,
+        "upper_gbp": null,
+        "annual_charge_gbp": 7500,
+        "expected_dwellings": 24626.18643378841,
+        "gross_base_charge_gbp": 184696398.2534131
+      }
+    ],
+    "upper": [
+      {
+        "band": "2_2_5m",
+        "lower_gbp": 2000000,
+        "upper_gbp": 2500000,
+        "annual_charge_gbp": 2500,
+        "expected_dwellings": 188122.18554870735,
+        "gross_base_charge_gbp": 470305463.87176806
+      },
+      {
+        "band": "2_5_3_5m",
+        "lower_gbp": 2500000,
+        "upper_gbp": 3500000,
+        "annual_charge_gbp": 3500,
+        "expected_dwellings": 142132.64662303467,
+        "gross_base_charge_gbp": 497464263.1806213
+      },
+      {
+        "band": "3_5_5m",
+        "lower_gbp": 3500000,
+        "upper_gbp": 5000000,
+        "annual_charge_gbp": 5000,
+        "expected_dwellings": 56468.705975673656,
+        "gross_base_charge_gbp": 282343529.8783682
+      },
+      {
+        "band": "5m_plus",
+        "lower_gbp": 5000000,
+        "upper_gbp": null,
+        "annual_charge_gbp": 7500,
+        "expected_dwellings": 55310.58667219131,
+        "gross_base_charge_gbp": 414829400.04143494
+      }
+    ]
+  },
   "workload_assumptions": {
     "recall": 0.9,
     "hours_per_case": 1.5,

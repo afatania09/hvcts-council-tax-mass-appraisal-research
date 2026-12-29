@@ -380,3 +380,28 @@ Public-source material used under applicable licensing and attribution terms.
 The public release includes the pinned aggregate stock/HPI table and a standalone national reproduction. Run `python national_analysis.py` and `python -m unittest discover -v` from the repository root. The scenario results and workload sensitivities are reproducible using these aggregate inputs; the sales benchmark, ranking and independent audit design are research results from the underlying development study, not independently rerun by this public package. No transaction-level or EPC records are distributed.
 
 See [methodology and attribution](../METHODOLOGY.md), [aggregate input](../data/official-stock-hpi.csv), [national results](../results/national-summary.json) and [authority results](../results/authority-scenarios.csv).
+
+
+## Four surcharge value bands — stock estimates
+
+| April 2026 value interval | Annual charge | Lower count | Central count | Upper count | Central gross |
+|---|---:|---:|---:|---:|---:|
+| £2m–£2.5m | £2,500 | 45,811 | 106,424 | 188,122 | £266.06m |
+| £2.5m–£3.5m | £3,500 | 26,780 | 65,705 | 142,133 | £229.97m |
+| £3.5m–£5m | £5,000 | 9,749 | 26,689 | 56,469 | £133.44m |
+| £5m+ | £7,500 | 5,083 | 24,626 | 55,311 | £184.70m |
+
+| Priority authority | £2m–£2.5m | £2.5m–£3.5m | £3.5m–£5m | £5m+ |
+|---|---:|---:|---:|---:|
+| Kensington and Chelsea | 5,635 | 5,639 | 3,073 | 2,952 |
+| Westminster | 5,684 | 5,191 | 2,754 | 2,644 |
+| Richmond upon Thames | 2,897 | 2,136 | 865 | 790 |
+| City of London | 304 | 203 | 74 | 66 |
+| Camden | 2,903 | 2,311 | 1,062 | 997 |
+| Hammersmith and Fulham | 1,636 | 1,048 | 468 | 444 |
+| Wandsworth | 2,907 | 1,868 | 682 | 617 |
+| Elmbridge | 2,322 | 1,831 | 872 | 827 |
+
+The lower boundary is inclusive and the upper boundary exclusive; £5m+ is open-ended. Each row sums latent dwelling probabilities, not identified addresses; rounding is independent. Scenario ranges are assumption sensitivities, not statistical confidence intervals. These outputs do not establish individual liability or account for reliefs, collection rates or policy changes. All 295 covered authorities have separate counts and gross annual charge estimates in [authority-scenarios.csv](../results/authority-scenarios.csv); the one missing HPI authority remains withheld.
+
+Individual classification, including homes not recently sold, requires lawful matching of sales and property attributes, independent reference-date valuations and representative validation. This stock model is a prior for research and professional review, not a substitute for that evidence.
