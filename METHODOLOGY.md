@@ -27,6 +27,12 @@ The demonstrator is for research and prioritisation only. It must not determine 
 - [How properties will be banded](https://www.gov.uk/government/publications/banding-properties-for-the-high-value-council-tax-surcharge/how-properties-will-be-banded-for-the-high-value-council-tax-surcharge-hvcts), December 2026.
 - [Energy performance of buildings data](https://get-energy-performance-data.communities.gov.uk/), not included or used in the real sales experiment.
 
-Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0. The public portfolio contains only aggregate derived findings, source links, original code and invented example inputs. No source data extracts are redistributed. Source-specific terms and third-party rights continue to apply; see the linked official publications. The public code is provided for inspection; no broader licence is granted here.
+Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0. The public portfolio includes a pinned local-authority aggregate stock/HPI extract, aggregate derived findings, source links, original code and invented example inputs. No address-level source data are redistributed. Source-specific terms and third-party rights continue to apply; see the linked official publications. The public code is provided for inspection; no broader licence is granted here.
 
 Independent, personal, AI-assisted research. No endorsement, official status or operation is implied.
+
+### Aggregate data release
+
+Stock: published HMRC CTSOP1.0, 31 March 2026, English authority rows only. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Counts remain rounded as published; blank cells indicate suppression, not zero. HPI: UK HPI April 2026 release and earlier historical bridge values. Contains HM Land Registry data © Crown copyright and database right 2020. This data is licensed under the Open Government Licence v3.0. See [UK HPI publication terms](https://www.gov.uk/government/publications/about-the-uk-house-price-index/about-the-uk-house-price-index). The bundled CSV is the derived local-authority table, not the source ODS or complete monthly HPI file.
+
+No individual records, addresses, UPRNs, EPC certificates or private development history are published.

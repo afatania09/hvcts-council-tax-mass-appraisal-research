@@ -1,0 +1,16 @@
+{
+  "source_files": {
+    "stock": {
+      "url": "https://assets.publishing.service.gov.uk/media/6aa926a2086ce7c57b818495/2026_CT_SoP_Summary_Tables.ods",
+      "sha256": "9e9be6944fb8c23a8cdb9491527ebf545072b8f38e8575308d84e595246029d9"
+    },
+    "hpi": {
+      "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/UK-HPI-full-file-2026-04.csv",
+      "sha256": "f0453b486b7f46026e798f036078381a8fc63abf2e0b756bd867438ae248c776"
+    }
+  },
+  "published_aggregate_sha256": "2658835f3853ada9e9bc6c0e56cd68fd0e597f2d741dbabecff6b59845ddf6d7",
+  "stock_date": "2026-03-31",
+  "valuation_month": "2026-04",
+  "note": "Derived aggregate table; raw source files not bundled. Original source hashes recorded by the research ingestion."
+}

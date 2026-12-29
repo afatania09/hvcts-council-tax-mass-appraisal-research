@@ -1,0 +1,98 @@
+{
+  "status": "uncalibrated_scenarios_not_liabilities_or_forecasts",
+  "stock_date": "2026-03-31",
+  "valuation_month": "2026-04",
+  "published_stock": 25945040,
+  "modelled_stock": 25943870,
+  "authorities": 296,
+  "excluded_codes": [
+    "E06000053"
+  ],
+  "scenarios": {
+    "lower": {
+      "candidates": 87422.98100850362,
+      "gross_base_charge_gbp": 295124577.63961023
+    },
+    "central": {
+      "candidates": 223443.9866852455,
+      "gross_base_charge_gbp": 814168320.0440296
+    },
+    "upper": {
+      "candidates": 442034.1248196072,
+      "gross_base_charge_gbp": 1664942656.9721937
+    }
+  },
+  "one_factor_stresses": {
+    "central": {
+      "candidates": 223443.9866852455,
+      "gross_base_charge_gbp": 814168320.0440296
+    },
+    "appreciation_minus_20pct": {
+      "candidates": 117020.25746416273,
+      "gross_base_charge_gbp": 446466193.6770017
+    },
+    "appreciation_plus_20pct": {
+      "candidates": 373985.98807606136,
+      "gross_base_charge_gbp": 1339295204.7299428
+    },
+    "lighter_H_tail": {
+      "candidates": 213119.03796548964,
+      "gross_base_charge_gbp": 710319387.0240524
+    },
+    "heavier_H_tail": {
+      "candidates": 229964.98399197278,
+      "gross_base_charge_gbp": 896677049.7240347
+    },
+    "lower_dispersion": {
+      "candidates": 202206.08789615208,
+      "gross_base_charge_gbp": 741583552.4862853
+    },
+    "higher_dispersion": {
+      "candidates": 274597.8936157627,
+      "gross_base_charge_gbp": 1001575182.4656973
+    }
+  },
+  "workload_assumptions": {
+    "recall": 0.9,
+    "hours_per_case": 1.5,
+    "productive_hours_per_fte_year": 1200
+  },
+  "workload_sensitivity": [
+    {
+      "assumed_fpr": 0.001,
+      "candidate_reviews": 201099.58801672095,
+      "noncandidate_reviews": 25720.426013314755,
+      "total_reviews": 226820.0140300357,
+      "fte_years": 283.5250175375446
+    },
+    {
+      "assumed_fpr": 0.005,
+      "candidate_reviews": 201099.58801672095,
+      "noncandidate_reviews": 128602.13006657377,
+      "total_reviews": 329701.7180832947,
+      "fte_years": 412.12714760411836
+    },
+    {
+      "assumed_fpr": 0.01,
+      "candidate_reviews": 201099.58801672095,
+      "noncandidate_reviews": 257204.26013314753,
+      "total_reviews": 458303.8481498685,
+      "fte_years": 572.8798101873356
+    },
+    {
+      "assumed_fpr": 0.02,
+      "candidate_reviews": 201099.58801672095,
+      "noncandidate_reviews": 514408.52026629506,
+      "total_reviews": 715508.108283016,
+      "fte_years": 894.3851353537701
+    },
+    {
+      "assumed_fpr": 0.05,
+      "candidate_reviews": 201099.58801672095,
+      "noncandidate_reviews": 1286021.3006657378,
+      "total_reviews": 1487120.8886824588,
+      "fte_years": 1858.9011108530735
+    }
+  ],
+  "max_fpr_500_fte_years": 0.007733169422633739
+}

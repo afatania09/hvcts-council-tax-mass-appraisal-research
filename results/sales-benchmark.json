@@ -1,0 +1,514 @@
+{
+  "train_n": 32938,
+  "calibration_n": 4471,
+  "test_n": 4270,
+  "epc_train_n": 0,
+  "epc_test_n": 0,
+  "status": "retrospective_indexed_sale_validation_not_stock_calibration",
+  "metrics": {
+    "E09000013": {
+      "n": 498,
+      "mdape": 0.2600867723869149,
+      "mae": 282890.0675214204,
+      "tp": 1,
+      "fp": 2,
+      "fn": 32,
+      "precision": 0.3333333333333333,
+      "recall": 0.030303030303030304,
+      "indexed_transaction_share": 0.06626506024096386,
+      "selection_sensitivity": {
+        "0.5": 0.12429378531073448,
+        "1": 0.06626506024096386,
+        "2": 0.034267912772585674
+      },
+      "brier_2m": 0.04801985323063324,
+      "multiclass_brier": 0.1067856224798302,
+      "mean_predicted_high_share": 0.06802517607895237,
+      "empirical_90pct_interval_coverage": 0.9457831325301205
+    },
+    "all": {
+      "n": 4270,
+      "mdape": 0.27531006398092844,
+      "mae": 413458.0138789032,
+      "tp": 103,
+      "fp": 36,
+      "fn": 250,
+      "precision": 0.7410071942446043,
+      "recall": 0.29178470254957506,
+      "indexed_transaction_share": 0.08266978922716628,
+      "selection_sensitivity": {
+        "0.5": 0.15271468743240318,
+        "1": 0.08266978922716628,
+        "2": 0.043117136924392334
+      },
+      "brier_2m": 0.052077260817934574,
+      "multiclass_brier": 0.1279404702892839,
+      "mean_predicted_high_share": 0.08095527932546825,
+      "empirical_90pct_interval_coverage": 0.9081967213114754
+    },
+    "E09000027": {
+      "n": 672,
+      "mdape": 0.23642930294023395,
+      "mae": 280521.222841855,
+      "tp": 15,
+      "fp": 7,
+      "fn": 27,
+      "precision": 0.6818181818181818,
+      "recall": 0.35714285714285715,
+      "indexed_transaction_share": 0.0625,
+      "selection_sensitivity": {
+        "0.5": 0.11764705882352941,
+        "1": 0.0625,
+        "2": 0.03225806451612903
+      },
+      "brier_2m": 0.0415289702356693,
+      "multiclass_brier": 0.09701083781578282,
+      "mean_predicted_high_share": 0.08017941016710867,
+      "empirical_90pct_interval_coverage": 0.9538690476190477
+    },
+    "E09000033": {
+      "n": 489,
+      "mdape": 0.3285693137592502,
+      "mae": 751447.8868062961,
+      "tp": 20,
+      "fp": 5,
+      "fn": 47,
+      "precision": 0.8,
+      "recall": 0.29850746268656714,
+      "indexed_transaction_share": 0.13701431492842536,
+      "selection_sensitivity": {
+        "0.5": 0.24100719424460434,
+        "1": 0.13701431492842536,
+        "2": 0.07354555433589462
+      },
+      "brier_2m": 0.07911060161250216,
+      "multiclass_brier": 0.20463167906219762,
+      "mean_predicted_high_share": 0.09565255573409004,
+      "empirical_90pct_interval_coverage": 0.8282208588957055
+    },
+    "E09000032": {
+      "n": 1192,
+      "mdape": 0.24808228469277838,
+      "mae": 237745.79512911744,
+      "tp": 2,
+      "fp": 3,
+      "fn": 32,
+      "precision": 0.4,
+      "recall": 0.058823529411764705,
+      "indexed_transaction_share": 0.028523489932885907,
+      "selection_sensitivity": {
+        "0.5": 0.05546492659053834,
+        "1": 0.028523489932885907,
+        "2": 0.01446808510638298
+      },
+      "brier_2m": 0.024666014127043615,
+      "multiclass_brier": 0.052442189772039675,
+      "mean_predicted_high_share": 0.043833001340480564,
+      "empirical_90pct_interval_coverage": 0.9387583892617449
+    },
+    "E09000020": {
+      "n": 391,
+      "mdape": 0.40291707166246465,
+      "mae": 1016959.239999914,
+      "tp": 44,
+      "fp": 16,
+      "fn": 46,
+      "precision": 0.7333333333333333,
+      "recall": 0.4888888888888889,
+      "indexed_transaction_share": 0.23017902813299232,
+      "selection_sensitivity": {
+        "0.5": 0.37422037422037424,
+        "1": 0.23017902813299232,
+        "2": 0.13005780346820808
+      },
+      "brier_2m": 0.1171073394045083,
+      "multiclass_brier": 0.32875003308058204,
+      "mean_predicted_high_share": 0.2008556420146657,
+      "empirical_90pct_interval_coverage": 0.7723785166240409
+    },
+    "E07000207": {
+      "n": 486,
+      "mdape": 0.24012240732295065,
+      "mae": 304332.759375315,
+      "tp": 0,
+      "fp": 0,
+      "fn": 22,
+      "precision": null,
+      "recall": 0.0,
+      "indexed_transaction_share": 0.04526748971193416,
+      "selection_sensitivity": {
+        "0.5": 0.08661417322834647,
+        "1": 0.04526748971193416,
+        "2": 0.023157894736842106
+      },
+      "brier_2m": 0.03904947468684002,
+      "multiclass_brier": 0.0842126146865189,
+      "mean_predicted_high_share": 0.06969284451329233,
+      "empirical_90pct_interval_coverage": 0.9382716049382716
+    },
+    "E09000007": {
+      "n": 506,
+      "mdape": 0.30884663302799853,
+      "mae": 451787.9381570868,
+      "tp": 21,
+      "fp": 3,
+      "fn": 43,
+      "precision": 0.875,
+      "recall": 0.328125,
+      "indexed_transaction_share": 0.12648221343873517,
+      "selection_sensitivity": {
+        "0.5": 0.22456140350877188,
+        "1": 0.12648221343873517,
+        "2": 0.06751054852320675
+      },
+      "brier_2m": 0.07369137343036716,
+      "multiclass_brier": 0.1867733576930481,
+      "mean_predicted_high_share": 0.0899039307332365,
+      "empirical_90pct_interval_coverage": 0.8893280632411067
+    },
+    "E09000001": {
+      "n": 36,
+      "mdape": 0.29310024875554086,
+      "mae": 307881.0789300173,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "indexed_transaction_share": 0.027777777777777776,
+      "selection_sensitivity": {
+        "0.5": 0.05405405405405406,
+        "1": 0.027777777777777776,
+        "2": 0.014084507042253521
+      },
+      "brier_2m": 0.01129795546314417,
+      "multiclass_brier": 0.03842753315435465,
+      "mean_predicted_high_share": 0.027839906558314073,
+      "empirical_90pct_interval_coverage": 0.9444444444444444
+    }
+  },
+  "review_benchmark": {
+    "status": "sales_only_review_research_not_stock_classification",
+    "holdout_n": 4270,
+    "heldout_brier": 0.049504136601016595,
+    "baseline_heldout_brier": 0.052077260817934574,
+    "queues": {
+      "0.8": {
+        "threshold": 0.13997196834551165,
+        "calibration": {
+          "n": 4471,
+          "review": 863,
+          "tp": 316,
+          "fp": 547,
+          "fn": 79,
+          "review_share": 0.19302169537016328,
+          "precision": 0.36616454229432216,
+          "recall": 0.8
+        },
+        "holdout": {
+          "n": 4270,
+          "review": 769,
+          "tp": 276,
+          "fp": 493,
+          "fn": 77,
+          "review_share": 0.18009367681498828,
+          "precision": 0.3589076723016905,
+          "recall": 0.7818696883852692
+        },
+        "districts": {
+          "E07000207": {
+            "n": 486,
+            "review": 68,
+            "tp": 15,
+            "fp": 53,
+            "fn": 7,
+            "review_share": 0.13991769547325103,
+            "precision": 0.22058823529411764,
+            "recall": 0.6818181818181818
+          },
+          "E09000001": {
+            "n": 36,
+            "review": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "review_share": 0.0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "E09000007": {
+            "n": 506,
+            "review": 94,
+            "tp": 46,
+            "fp": 48,
+            "fn": 18,
+            "review_share": 0.1857707509881423,
+            "precision": 0.48936170212765956,
+            "recall": 0.71875
+          },
+          "E09000013": {
+            "n": 498,
+            "review": 68,
+            "tp": 28,
+            "fp": 40,
+            "fn": 5,
+            "review_share": 0.13654618473895583,
+            "precision": 0.4117647058823529,
+            "recall": 0.8484848484848485
+          },
+          "E09000020": {
+            "n": 391,
+            "review": 219,
+            "tp": 79,
+            "fp": 140,
+            "fn": 11,
+            "review_share": 0.5601023017902813,
+            "precision": 0.3607305936073059,
+            "recall": 0.8777777777777778
+          },
+          "E09000027": {
+            "n": 672,
+            "review": 102,
+            "tp": 34,
+            "fp": 68,
+            "fn": 8,
+            "review_share": 0.15178571428571427,
+            "precision": 0.3333333333333333,
+            "recall": 0.8095238095238095
+          },
+          "E09000032": {
+            "n": 1192,
+            "review": 83,
+            "tp": 20,
+            "fp": 63,
+            "fn": 14,
+            "review_share": 0.06963087248322147,
+            "precision": 0.24096385542168675,
+            "recall": 0.5882352941176471
+          },
+          "E09000033": {
+            "n": 489,
+            "review": 135,
+            "tp": 54,
+            "fp": 81,
+            "fn": 13,
+            "review_share": 0.27607361963190186,
+            "precision": 0.4,
+            "recall": 0.8059701492537313
+          }
+        }
+      },
+      "0.9": {
+        "threshold": 0.06529730006150365,
+        "calibration": {
+          "n": 4471,
+          "review": 1347,
+          "tp": 357,
+          "fp": 990,
+          "fn": 38,
+          "review_share": 0.3012748825766048,
+          "precision": 0.2650334075723831,
+          "recall": 0.9037974683544304
+        },
+        "holdout": {
+          "n": 4270,
+          "review": 1261,
+          "tp": 316,
+          "fp": 945,
+          "fn": 37,
+          "review_share": 0.29531615925058546,
+          "precision": 0.2505947660586836,
+          "recall": 0.8951841359773371
+        },
+        "districts": {
+          "E07000207": {
+            "n": 486,
+            "review": 110,
+            "tp": 21,
+            "fp": 89,
+            "fn": 1,
+            "review_share": 0.22633744855967078,
+            "precision": 0.19090909090909092,
+            "recall": 0.9545454545454546
+          },
+          "E09000001": {
+            "n": 36,
+            "review": 4,
+            "tp": 1,
+            "fp": 3,
+            "fn": 0,
+            "review_share": 0.1111111111111111,
+            "precision": 0.25,
+            "recall": 1.0
+          },
+          "E09000007": {
+            "n": 506,
+            "review": 185,
+            "tp": 55,
+            "fp": 130,
+            "fn": 9,
+            "review_share": 0.36561264822134387,
+            "precision": 0.2972972972972973,
+            "recall": 0.859375
+          },
+          "E09000013": {
+            "n": 498,
+            "review": 107,
+            "tp": 30,
+            "fp": 77,
+            "fn": 3,
+            "review_share": 0.21485943775100402,
+            "precision": 0.2803738317757009,
+            "recall": 0.9090909090909091
+          },
+          "E09000020": {
+            "n": 391,
+            "review": 284,
+            "tp": 87,
+            "fp": 197,
+            "fn": 3,
+            "review_share": 0.7263427109974424,
+            "precision": 0.30633802816901406,
+            "recall": 0.9666666666666667
+          },
+          "E09000027": {
+            "n": 672,
+            "review": 159,
+            "tp": 37,
+            "fp": 122,
+            "fn": 5,
+            "review_share": 0.23660714285714285,
+            "precision": 0.23270440251572327,
+            "recall": 0.8809523809523809
+          },
+          "E09000032": {
+            "n": 1192,
+            "review": 185,
+            "tp": 27,
+            "fp": 158,
+            "fn": 7,
+            "review_share": 0.1552013422818792,
+            "precision": 0.14594594594594595,
+            "recall": 0.7941176470588235
+          },
+          "E09000033": {
+            "n": 489,
+            "review": 227,
+            "tp": 58,
+            "fp": 169,
+            "fn": 9,
+            "review_share": 0.46421267893660534,
+            "precision": 0.2555066079295154,
+            "recall": 0.8656716417910447
+          }
+        }
+      },
+      "0.95": {
+        "threshold": 0.029757359412072144,
+        "calibration": {
+          "n": 4471,
+          "review": 1807,
+          "tp": 376,
+          "fp": 1431,
+          "fn": 19,
+          "review_share": 0.4041601431447104,
+          "precision": 0.2080796900940786,
+          "recall": 0.9518987341772152
+        },
+        "holdout": {
+          "n": 4270,
+          "review": 1671,
+          "tp": 339,
+          "fp": 1332,
+          "fn": 14,
+          "review_share": 0.3913348946135831,
+          "precision": 0.20287253141831238,
+          "recall": 0.9603399433427762
+        },
+        "districts": {
+          "E07000207": {
+            "n": 486,
+            "review": 123,
+            "tp": 21,
+            "fp": 102,
+            "fn": 1,
+            "review_share": 0.25308641975308643,
+            "precision": 0.17073170731707318,
+            "recall": 0.9545454545454546
+          },
+          "E09000001": {
+            "n": 36,
+            "review": 4,
+            "tp": 1,
+            "fp": 3,
+            "fn": 0,
+            "review_share": 0.1111111111111111,
+            "precision": 0.25,
+            "recall": 1.0
+          },
+          "E09000007": {
+            "n": 506,
+            "review": 221,
+            "tp": 59,
+            "fp": 162,
+            "fn": 5,
+            "review_share": 0.4367588932806324,
+            "precision": 0.2669683257918552,
+            "recall": 0.921875
+          },
+          "E09000013": {
+            "n": 498,
+            "review": 189,
+            "tp": 33,
+            "fp": 156,
+            "fn": 0,
+            "review_share": 0.3795180722891566,
+            "precision": 0.1746031746031746,
+            "recall": 1.0
+          },
+          "E09000020": {
+            "n": 391,
+            "review": 354,
+            "tp": 90,
+            "fp": 264,
+            "fn": 0,
+            "review_share": 0.9053708439897699,
+            "precision": 0.2542372881355932,
+            "recall": 1.0
+          },
+          "E09000027": {
+            "n": 672,
+            "review": 219,
+            "tp": 40,
+            "fp": 179,
+            "fn": 2,
+            "review_share": 0.32589285714285715,
+            "precision": 0.182648401826484,
+            "recall": 0.9523809523809523
+          },
+          "E09000032": {
+            "n": 1192,
+            "review": 288,
+            "tp": 34,
+            "fp": 254,
+            "fn": 0,
+            "review_share": 0.24161073825503357,
+            "precision": 0.11805555555555555,
+            "recall": 1.0
+          },
+          "E09000033": {
+            "n": 489,
+            "review": 273,
+            "tp": 61,
+            "fp": 212,
+            "fn": 6,
+            "review_share": 0.558282208588957,
+            "precision": 0.22344322344322345,
+            "recall": 0.9104477611940298
+          }
+        }
+      }
+    }
+  },
+  "warning": "Chronological address-disjoint sales-only experiment; indexed outcome proxy, not representative dwelling or independent market valuation evidence."
+}

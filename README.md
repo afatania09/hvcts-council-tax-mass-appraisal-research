@@ -11,6 +11,8 @@
 
 > **Research status:** Independent, personal, AI-assisted research. Not an HMRC, Valuation Office or government publication, official valuation, policy costing or approved operational system. No confidential government information or individual property records are included.
 
+**Read the [full technical working paper](docs/TECHNICAL_PAPER.md).**
+
 ## Research question
 
 **How can a stock-based approach help prioritise valuation evidence for the High Value Council Tax Surcharge (HVCTS), including homes that have not recently sold?**
@@ -64,13 +66,48 @@ Each band describes a historical value interval rather than an exact price. The 
 
 Detailed formulas, assumptions and source links: [Methodology and governance](METHODOLOGY.md).
 
-## Scenario demonstration
+## National results — conditional scenarios
 
-The chart below shows what the executable model does with **invented dwelling counts and invented HPI inputs**. It is not a national forecast or a real local authority.
+| Scenario | Candidate dwellings | Gross annual base-charge arithmetic |
+| :--- | ---: | ---: |
+| Lower | 87,423 | £295.1m |
+| **Central** | **223,444** | **£814.2m** |
+| Upper | 442,034 | £1,664.9m |
 
-![Synthetic scenario chart showing 283, 685 and 1,235 illustrative candidate counts, respectively](assets/synthetic-scenarios.svg)
+![National stock scenario sensitivity chart](assets/national-scenarios.svg)
 
-The scenarios vary appreciation, upper-tail shape and residual dispersion jointly. They demonstrate the importance of model risk; they are not confidence intervals or guaranteed bounds.
+**These are uncalibrated conditional results, not actual eligible properties, official revenue estimates or confidence intervals.** The government policy costing and this model's gross arithmetic are not directly comparable. The central scenario's divergence from published policy costing is a material reason to investigate, not evidence of an error in official estimates.
+
+### High-value authority case study
+
+| Authority | 1991–2026 multiplier | Lower | Central | Upper | Central gross |
+|---|---:|---:|---:|---:|---:|
+| Kensington and Chelsea | 6.40× | 9,780 | 17,299 | 23,102 | £71.3m |
+| Westminster | 5.74× | 8,098 | 16,273 | 23,325 | £66.0m |
+| Richmond upon Thames | 6.82× | 3,169 | 6,687 | 10,572 | £25.0m |
+| City of London | 6.76× | 279 | 646 | 1,081 | £2.3m |
+| Camden | 6.59× | 3,635 | 7,273 | 11,120 | £28.1m |
+| Hammersmith and Fulham | 5.70× | 1,427 | 3,596 | 6,545 | £13.4m |
+| Wandsworth | 6.58× | 2,527 | 6,075 | 10,703 | £21.8m |
+| Elmbridge | 6.25× | 2,831 | 5,852 | 8,932 | £22.8m |
+
+[Explore all 296 authority rows](results/authority-scenarios.csv) · [National scenarios and assumptions](results/national-summary.json)
+
+### What drives the results?
+
+| One-at-a-time stress | Candidate dwellings | Gross base charge |
+|---|---:|---:|
+| Appreciation −20% | 117,020 | £446.5m |
+| Central | 223,444 | £814.2m |
+| Appreciation +20% | 373,986 | £1,339.3m |
+| Lighter Band H tail | 213,119 | £710.3m |
+| Heavier Band H tail | 229,965 | £896.7m |
+| Lower residual dispersion | 202,206 | £741.6m |
+| Higher residual dispersion | 274,598 | £1,001.6m |
+
+Growth assumptions are the largest source of candidate-count sensitivity within these tested ranges. Band H tail assumptions materially affect the amount of gross charge. Neither exercise establishes the true distribution of current values.
+
+The [synthetic example](demo.py) and [illustrative chart](assets/synthetic-scenarios.svg) remain available for learning the mechanics without real data.
 
 ## Empirical evidence
 
@@ -85,7 +122,27 @@ The full private research includes a chronological, address-disjoint sales-only 
 
 **Interpretation:** the model identifies many of the positive cases in the sold-property sample, but roughly three quarters of its flagged cases are false positives against the indexed-sales outcome proxy. These rates are not established for the unsold dwelling stock. Independent reference valuations would be needed to quantify representative error.
 
+### Selection bias
+
+The broader indexed-sales screen and stock central model differ sharply: Kensington and Chelsea's indexed-sale high-value share was 27.08%, versus 19.29% under the stock scenario; the City of London showed 2.28% versus 8.02%. Differences cannot establish the actual probability of sale or verify the stock estimate. They illustrate why direct extrapolation from transactions is not justified.
+
+[Download aggregate sales benchmark](results/sales-benchmark.json)
+
 ## Operational implications
+
+### Review workload sensitivity
+
+Assuming 90% stock recall (not established), 1.5 hours per review and 1,200 productive hours per FTE-year:
+
+| Assumed false-positive rate | Total reviews | FTE-years |
+|---|---:|---:|
+| 0.10% | 226,820 | 284 |
+| 0.50% | 329,702 | 412 |
+| 1.00% | 458,304 | 573 |
+| 2.00% | 715,508 | 894 |
+| 5.00% | 1,487,121 | 1,859 |
+
+A 500 FTE-year budget would require a false-positive rate of approximately 0.773% or less under these assumptions. Neither this target nor the assumed recall has been established in representative stock. The figures exclude appeals, quality assurance and several other operational activities.
 
 | Leadership question | Research contribution |
 |---|---|
@@ -103,6 +160,7 @@ Python 3.10+ · Standard library only · No credentials, data downloads or paid 
 
 ```bash
 python demo.py
+python national_analysis.py
 python -m unittest discover -v
 ```
 
@@ -110,10 +168,16 @@ python -m unittest discover -v
 |---|---|
 | [model.py](model.py) | Stock probability and sensitivity engine |
 | [demo.py](demo.py) | Synthetic aggregate scenario demonstration |
-| [test_model.py](test_model.py) | Four regression tests for probabilities, growth, arithmetic and selection |
+| [national_analysis.py](national_analysis.py) | Reproduce national scenarios, source-linked authority breakdowns and workload stresses |
+| [data/official-stock-hpi.csv](data/official-stock-hpi.csv) | Pinned 2026 local authority aggregate stock and historical HPI chain |
+| [results/authority-scenarios.csv](results/authority-scenarios.csv) | All 296 authority rows, including explicit missing HPI |
+| [results/national-summary.json](results/national-summary.json) | National scenarios, independent parameter stresses and review capacity |
+| [results/sales-benchmark.json](results/sales-benchmark.json) | Aggregate results of the earlier sales-only experiment |
+| [docs/TECHNICAL_PAPER.md](docs/TECHNICAL_PAPER.md) | Full technical working paper including review prioritisation and independent sampling |
+| [test_model.py](test_model.py) and [test_national.py](test_national.py) | Model and national reproduction tests |
 | [METHODOLOGY.md](METHODOLOGY.md) | Research assumptions, validation plan and source attribution |
 
-This curated public extract does not reproduce the national aggregate results: those require separately sourced and versioned official statistical inputs and the full research pipeline.
+The national stock scenarios are now independently reproducible using the bundled aggregate CSV. The underlying sales benchmark and validation-design results are reported as research evidence, not rerun by this package. No individual sales or EPC records are supplied.
 
 ## Governance and limitations
 
@@ -128,7 +192,7 @@ This curated public extract does not reproduce the national aggregate results: t
 
 No individual liability determination, exclusion from review or operational recommendation should be made from this demonstration. Any actual application needs appropriate information governance, lawful evidence access, professional scrutiny, evaluation and correction mechanisms.
 
-The repository intentionally excludes transaction-level datasets, addresses, EPC records and private development history. [Public data sources and attribution](METHODOLOGY.md#public-sources).
+The repository publishes official aggregate stock/HPI inputs and derived aggregate results; it excludes transaction-level datasets, addresses, EPC records and private development history. [Public data sources and attribution](METHODOLOGY.md#public-sources).
 
 ---
 
