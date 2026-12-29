@@ -11,7 +11,9 @@
 
 > **Research status:** Independent, personal, AI-assisted research. Not an HMRC, Valuation Office or government publication, official valuation, policy costing or approved operational system. No confidential government information or individual property records are included.
 
-**Read the [full technical working paper](docs/TECHNICAL_PAPER.md).**
+**Explore the [interactive dashboard](docs/index.html) · [Full technical working paper](docs/TECHNICAL_PAPER.md).**
+
+The dashboard is a self-contained HTML file. Download it and open it in a browser, or serve the repository locally using the instructions below. It contains no private records, external network requests or dependencies.
 
 ## Research question
 
@@ -161,13 +163,18 @@ Python 3.10+ · Standard library only · No credentials, data downloads or paid 
 ```bash
 python demo.py
 python national_analysis.py
+python build_dashboard.py
 python -m unittest discover -v
+node dashboard/test_ui.cjs  # optional interactive logic smoke test
+python -m http.server 8000 --directory docs
 ```
 
 | File | Purpose |
 |---|---|
 | [model.py](model.py) | Stock probability and sensitivity engine |
 | [demo.py](demo.py) | Synthetic aggregate scenario demonstration |
+| [docs/index.html](docs/index.html) | Interactive local authority explorer, scenario charts and workload calculator |
+| [build_dashboard.py](build_dashboard.py) | Rebuild the offline dashboard from the aggregate scenario CSV |
 | [national_analysis.py](national_analysis.py) | Reproduce national scenarios, source-linked authority breakdowns and workload stresses |
 | [data/official-stock-hpi.csv](data/official-stock-hpi.csv) | Pinned 2026 local authority aggregate stock and historical HPI chain |
 | [results/authority-scenarios.csv](results/authority-scenarios.csv) | All 296 authority rows, including explicit missing HPI |
@@ -176,6 +183,8 @@ python -m unittest discover -v
 | [docs/TECHNICAL_PAPER.md](docs/TECHNICAL_PAPER.md) | Full technical working paper including review prioritisation and independent sampling |
 | [test_model.py](test_model.py) and [test_national.py](test_national.py) | Model and national reproduction tests |
 | [METHODOLOGY.md](METHODOLOGY.md) | Research assumptions, validation plan and source attribution |
+
+For the locally served dashboard, open **http://localhost:8000**. No paid services are required.
 
 The national stock scenarios are now independently reproducible using the bundled aggregate CSV. The underlying sales benchmark and validation-design results are reported as research evidence, not rerun by this package. No individual sales or EPC records are supplied.
 
